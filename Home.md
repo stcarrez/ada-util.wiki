@@ -1,5 +1,9 @@
 Ada Util is a collection of utility packages for Ada 2005.  Several packages are inspired from Java packages and libraries (Java properties, log4j, listeners, streams, ...)
 
+| About Ada Util | Installation | Features
+|----------------|--------------|---------
+|[[About Ada Util|about]]|Installation|Features
+
   * [Measures Util.Measures] performs performance measurement of Ada code
   * Several concurrency tools ([ConcurrentCounter reference counters], [Util_Concurrent_Arrays Concurrent Arrays], pools, fifos),
   * [Log Util.Log] implements a simple logging facility close to Log4j

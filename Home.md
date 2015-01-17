@@ -2,7 +2,7 @@ Ada Util is a collection of utility packages for Ada 2005.  Several packages are
 
 | About Ada Util | Installation | Features
 |----------------|--------------|---------
-|[[About Ada Util|about]]|Installation|Features
+|[[About Ada Util|about]]|[[Installation]]|[[Features]]
 
   * [[Util.Measures|Measures]] performs performance measurement of Ada code
   * Several concurrency tools ([ConcurrentCounter reference counters], [Util_Concurrent_Arrays Concurrent Arrays], pools, fifos),

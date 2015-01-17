@@ -7,18 +7,18 @@ Ada Util is a collection of utility packages for Ada 2005.  Several packages are
   * [[Util.Measures|Measures]] performs performance measurement of Ada code
   * Several concurrency tools ([ConcurrentCounter reference counters], [Util_Concurrent_Arrays Concurrent Arrays], pools, fifos),
   * [[Util.Log|Log]] implements a simple logging facility close to Log4j
-  * [Properties Util.Properties] allows to manage name/value properties such as Java property and Java bundle files
-  * [StringTransforms Util.Strings.Transforms] defines various string transformations functions and procedures
-  * [Streams Util.Streams] implements a Java-like stream composing framework (raw, files, buffered, pipes)
-  * [Pipes Util.Streams.Pipes] and process launch are supported on Unix and Windows platforms.
-  * [Serialization Util.Serialize] provides a framework to serialize a CSV, JSON or an XML content directly into some Ada records.
-  * [Encoders Util.Encoders] defines a generic framework to encode and decode streams in various encoding formats (BASE16, BASE64, SHA1, HMAC-SHA1).
-  * [AdaBeans Util.Beans] brings an Ada Bean framework with mechanisms inspired from the Java Beans.
-  * [Util_Listeners Util.Listeners] implements a multi-task safe listener and observer design pattern using generic packages
-  * [Util_Http Util.Http] package defines a portable HTTP API on top of [http://libre.adacore.com/tools/aws/ AWS] or [http://curl.haxx.se/libcurl/ Curl].
+  * [[Util.Properties|Properties ]] allows to manage name/value properties such as Java property and Java bundle files
+  * [[Util.Strings.Transforms|StringTransforms]] defines various string transformations functions and procedures
+  * [[Util.Streams|Streams]] implements a Java-like stream composing framework (raw, files, buffered, pipes)
+  * [[Util.Streams.Pipes|Pipes]] and process launch are supported on Unix and Windows platforms.
+  * [[Util.Serialize|Serialization]] provides a framework to serialize a CSV, JSON or an XML content directly into some Ada records.
+  * [[Util.Encoders|Encoders]] defines a generic framework to encode and decode streams in various encoding formats (BASE16, BASE64, SHA1, HMAC-SHA1).
+  * [[Util.Beans|AdaBeans]] brings an Ada Bean framework with mechanisms inspired from the Java Beans.
+  * [[Util.Listeners|Util_Listeners]] implements a multi-task safe listener and observer design pattern using generic packages
+  * [[Util.Http|Util_Http]] package defines a portable HTTP API on top of [http://libre.adacore.com/tools/aws/ AWS] or [http://curl.haxx.se/libcurl/ Curl].
 
 Ada Util also provides a XUnit test utility library that helps in writing Ada unit tests
-on top of both [http://blog.vacs.fr/index.php?post/2011/11/27/Aunit-vs-Ahven Aunit and Ahven].  The [http://ahven.stronglytyped.org/ Ahven] framework is included in Ada Util sources.  The [http://libre.adacore.com/libre/tools/aunit/ Aunit] framework must be downloaded separately. 
+on top of both [Aunit and Ahven](http://blog.vacs.fr/index.php?post/2011/11/27/Aunit-vs-Ahven).  The [Ahven](http://ahven.stronglytyped.org/) framework is included in Ada Util sources.  The [Aunit](http://libre.adacore.com/libre/tools/aunit/) framework must be downloaded separately. 
 
 
 Ada Util is used by:

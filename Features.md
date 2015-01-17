@@ -1,10 +1,10 @@
 Ada Util is a collection of utility packages for Ada 2005.  Several packages are inspired from Java packages and libraries (Java properties, log4j, listeners, streams, ...)
 
   * [[Util.Measures|Measures]] performs performance measurement of Ada code
-  * Several concurrency tools ([ConcurrentCounter reference counters], [Util_Concurrent_Arrays Concurrent Arrays], pools, fifos),
+  * Several concurrency tools ([[reference counters|ConcurrentCounter]], [[Concurrent Arrays|Util_Concurrent_Arrays]], pools, fifos),
   * [[Util.Log|Log]] implements a simple logging facility close to Log4j
   * [[Util.Properties|Properties ]] allows to manage name/value properties such as Java property and Java bundle files
-  * [[Util.Strings.Transforms|StringTransforms]] defines various string transformations functions and procedures
+  * [[Util.Strings.Transforms|String-Transforms]] defines various string transformations functions and procedures
   * [[Util.Streams|Streams]] implements a Java-like stream composing framework (raw, files, buffered, pipes)
   * [[Util.Streams.Pipes|Pipes]] and process launch are supported on Unix and Windows platforms.
   * [[Util.Serialize|Serialization]] provides a framework to serialize a CSV, JSON or an XML content directly into some Ada records.

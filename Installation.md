@@ -2,20 +2,20 @@
 
 Build with the following commands:
 
-...
+```
    ./configure
    make
-...
+```
 
 The samples can be built using:
-...
+```
    gnatmake -Psamples
-...   
-   
+```   
+
 The unit tests are built using (you will need Aunit):
-...
+```
    gnatmake -Ptests
-...
+```
 
 And unit tests are executed with:
 ...

@@ -7,9 +7,11 @@ Ada Util is a collection of utility packages for Ada 2005.  Several packages are
 |[[About Ada Util|about]]|[[Installation]]|[[Features]]
 
 Ada Util is used by:
-  * [Ada EL](http://code.google.com/p/ada-el)
-  * [Ada ASF](http://code.google.com/p/ada-asf/)
-  * [Ada Database Objects](http://code.google.com/p/ada-ado)
+  * [Ada EL](https://github.com/stcarrez/ada-el/wiki)
+  * [Ada ASF](https://github.com/stcarrez/ada-asf/wiki)
+  * [AWA](https://github.com/stcarrez/ada-awa/wiki)
+  * [Ada Database Objects](https://github.com/stcarrez/ada-ado/wiki)
+  * [MAT](https://github.com/stcarrez/mat/wiki)
 
 ## NEWS
 

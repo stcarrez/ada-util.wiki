@@ -76,4 +76,4 @@ Measurements should be relatively high level measurements.  For example:
 
 # Source
 
-[measures.adb](blob/master/samples/util-measures.ads)
+[measures.adb](../blob/master/samples/util-measures.ads)

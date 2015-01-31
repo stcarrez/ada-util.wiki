@@ -3,8 +3,8 @@
 Build with the following commands:
 
 ```
-   ./configure
-   make
+./configure
+make
 ```
 
 The samples can be built using:

@@ -76,4 +76,4 @@ Measurements should be relatively high level measurements.  For example:
 
 # Source
 
-http://code.google.com/p/ada-util/source/browse/trunk/samples/measures.adb
+[measures.adb](blob/master/samples/util-measures.ads)

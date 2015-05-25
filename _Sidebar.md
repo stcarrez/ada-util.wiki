@@ -1,2 +1,3 @@
+- [[Home]]
 - [[Pipes]]
 - [[Properties]]

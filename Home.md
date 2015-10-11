@@ -16,6 +16,9 @@ Ada Util is used by:
 
 ## NEWS
 
+Version 1.7.2 released on May 2015 is available http://download.vacs.fr/ada-util/ada-util-1.7.2.tar.gz
+  * Fix end condition when reading stream buffer
+
 Version 1.7.1 released on Jul 2014 is available http://download.vacs.fr/ada-util/ada-util-1.7.1.tar.gz
 
   * Fix minor configuration issue with GNAT 2014

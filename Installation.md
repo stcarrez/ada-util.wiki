@@ -39,3 +39,21 @@ sudo make install
 ```
 ./configure --enable-ahven
 ```
+
+## Problems and solutions
+
+### The curl support is not compiled
+The configure script looks for the curl headers and curl library to enable the curl support of Ada Util.  You must install the *libcurl4-openssl-dev* and restart the configure process.
+
+```
+sudo apt-get install libcurl4-openssl-dev
+```
+
+### The Util.Systems.DLLs.Load test fails
+The test tries to load the *libcrypto.so* on Unix and *libz.dll* on Windows.
+On GNU/Linux, you may have to install the *libssl-dev* package to get the *libcrypto.so* file.
+Install it with:
+```
+sudo apt-get install libssl-dev
+```
+

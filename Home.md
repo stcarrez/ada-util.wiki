@@ -15,6 +15,12 @@ Ada Util is used by:
   * [MAT](https://github.com/stcarrez/mat/wiki)
 
 ## NEWS
+Version 1.8.0 released on Dec 2015 is available http://download.vacs.fr/ada-util/ada-util-1.8.0.tar.gz
+  * Added support for immediate flush and file appending to the file logger
+  * Added support for RFC7231/RFC2616 date conversion
+  * Improvement of configure and installation process with gprinstall (if available)
+  * Added file system stat/fstat support
+  * Use gcc intrinsics for atomic counters (Intel, Arm)
 
 Version 1.7.2 released on May 2015 is available http://download.vacs.fr/ada-util/ada-util-1.7.2.tar.gz
   * Fix end condition when reading stream buffer

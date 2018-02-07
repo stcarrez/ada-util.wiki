@@ -8,7 +8,7 @@ application can notify the subscribers which are then called with the object.
 ## Creating the listener list
 The listeners list contains a list of listener interfaces.
 
-```
+```Ada
 L : Util.Listeners.List;
 ```
 
@@ -19,14 +19,14 @@ be registered.
 First the `Observers` package must be instantiated with the type being
 observed.  In the example below, we will observe a string:
 
-```
+```Ada
 package String_Observers is new Util.Listeners.Observers (String);
 ```
 
 ## Implementing the observer
 Now we must implement the string observer:
 
-```
+```Ada
 type String_Observer is new String_Observer.Observer with null record;
 procedure Update (List : in String_Observer; Item : in String);
 ```
@@ -34,7 +34,7 @@ procedure Update (List : in String_Observer; Item : in String);
 ## Registering the observer
 An instance of the string observer must now be registered in the list.
 
-```
+```Ada
 O : aliased String_Observer;
 L.Append (O'Access);
 ```
@@ -43,7 +43,7 @@ L.Append (O'Access);
 Notifying the listeners is done by invoking the `Notify` operation
 provided by the `String_Observers` package:
 
-```
+```Ada
 String_Observer.Notify (L, "Hello");
 ```
 

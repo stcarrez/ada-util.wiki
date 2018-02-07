@@ -22,9 +22,9 @@ a per-thread data (or task attribute).
 To declare the measure set, use:
 
 ```Ada
-   with Util.Measures;
-      ...
-      Perf : Util.Measures.Measure_Set;
+ with Util.Measures;
+    ...
+    Perf : Util.Measures.Measure_Set;
 ```
 
 ## Measure the implementation
@@ -34,14 +34,14 @@ this variable marks the begining of the measure.  The measure ends at the
 next call to the `Report` procedure.
 
 ```Ada
-   with Util.Measures;
-   ...
-     declare
-        Start : Util.Measures.Stamp;
-     begin
-        ...
-        Util.Measures.Report (Perf, Start, "Measure for a block");
-     end;
+ with Util.Measures;
+ ...
+   declare
+      Start : Util.Measures.Stamp;
+   begin
+      ...
+      Util.Measures.Report (Perf, Start, "Measure for a block");
+   end;
 ```
 
 When the `Report` procedure is called, the time that elapsed between the creation of
@@ -59,8 +59,8 @@ After measures are collected, the results can be saved in a file or in
 an output stream.  When saving the measures, the measure set is cleared.
 
 ```Ada
-   Util.Measures.Write (Perf, "Title of measures",
-                        Ada.Text_IO.Standard_Output);
+ Util.Measures.Write (Perf, "Title of measures",
+                      Ada.Text_IO.Standard_Output);
 ```
 
 ## Measure Overhead

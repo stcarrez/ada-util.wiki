@@ -23,14 +23,14 @@ as the target output stream onto which the data will be flushed.  For example, a
 pipe stream could be created and configured to use the buffer as follows:
 
 ```Ada
-  with Util.Streams.Buffered;
-  with Util.Streams.Pipes;
-  ...
-     Pipe   : aliased Util.Streams.Pipes.Pipe_Stream;
-     Buffer : Util.Streams.Buffered.Output_Buffer_Stream;
-     ...
-        Buffer.Initialize (Output => Pipe'Unchecked_Access,
-                           Size => 1024);
+with Util.Streams.Buffered;
+with Util.Streams.Pipes;
+...
+   Pipe   : aliased Util.Streams.Pipes.Pipe_Stream;
+   Buffer : Util.Streams.Buffered.Output_Buffer_Stream;
+   ...
+      Buffer.Initialize (Output => Pipe'Unchecked_Access,
+                         Size => 1024);
 ```
 
 In this example, the buffer of 1024 bytes is configured to flush its content to the
@@ -47,13 +47,13 @@ to fill the input stream buffer.  The buffer configuration is very similar as th
 output stream:
 
 ```Ada
-  with Util.Streams.Buffered;
-  with Util.Streams.Pipes;
-  ...
-     Pipe   : aliased Util.Streams.Pipes.Pipe_Stream;
-     Buffer : Util.Streams.Buffered.Input_Buffer_Stream;
-     ...
-        Buffer.Initialize (Input => Pipe'Unchecked_Access, Size => 1024);
+with Util.Streams.Buffered;
+with Util.Streams.Pipes;
+...
+   Pipe   : aliased Util.Streams.Pipes.Pipe_Stream;
+   Buffer : Util.Streams.Buffered.Input_Buffer_Stream;
+   ...
+      Buffer.Initialize (Input => Pipe'Unchecked_Access, Size => 1024);
 ```
 
 In this case, the buffer of 1024 bytes is filled by reading the pipe stream, and thus
@@ -84,9 +84,9 @@ It is very close to the *popen* operation provided by the C stdio library.
 First, create the pipe instance:
 
 ```Ada
-  with Util.Streams.Pipes;
-  ...
-     Pipe : aliased Util.Streams.Pipes.Pipe_Stream;
+with Util.Streams.Pipes;
+...
+   Pipe : aliased Util.Streams.Pipes.Pipe_Stream;
 ```
 
 The pipe instance can be associated with only one process at a time.
@@ -99,7 +99,7 @@ to execute as well as the pipe redirection mode:
 For example to run the `ls -l` command and read its output, we could run it by using:
 
 ```Ada
-  Pipe.Open (Command => "ls -l", Mode => Util.Processes.READ);
+Pipe.Open (Command => "ls -l", Mode => Util.Processes.READ);
 ```
 
 The `Pipe_Stream` is not buffered and a buffer can be configured easily by using the
@@ -107,19 +107,19 @@ The `Pipe_Stream` is not buffered and a buffer can be configured easily by using
 the pipe to fill the buffer.  The initialization of the buffer is the following:
 
 ```Ada
-  with Util.Streams.Buffered;
-  ...
-     Buffer : Util.Streams.Buffered.Input_Buffer_Stream;
-     ...
-     Buffer.Initialize (Input => Pipe'Unchecked_Access, Size => 1024);
+with Util.Streams.Buffered;
+...
+   Buffer : Util.Streams.Buffered.Input_Buffer_Stream;
+   ...
+   Buffer.Initialize (Input => Pipe'Unchecked_Access, Size => 1024);
 ```
 
 And to read the process output, one can use the following:
 
 ```Ada
-   Content : Ada.Strings.Unbounded.Unbounded_String;
-   ...
-   Buffer.Read (Into => Content);
+ Content : Ada.Strings.Unbounded.Unbounded_String;
+ ...
+ Buffer.Read (Into => Content);
 ```
 
 The pipe object should be closed when reading or writing to it is finished.
@@ -127,11 +127,11 @@ By closing the pipe, the caller will wait for the termination of the process.
 The process exit status can be obtained by using the `Get_Exit_Status` function.
 
 ```Ada
-   Pipe.Close;
-   if Pipe.Get_Exit_Status /= 0 then
-      Ada.Text_IO.Put_Line ("Command exited with status "
-                            & Integer'Image (Pipe.Get_Exit_Status));
-   end if;
+ Pipe.Close;
+ if Pipe.Get_Exit_Status /= 0 then
+    Ada.Text_IO.Put_Line ("Command exited with status "
+                          & Integer'Image (Pipe.Get_Exit_Status));
+ end if;
 ```
 
 You will note that the `Pipe_Stream` is a limited type and thus cannot be copied.
@@ -162,7 +162,7 @@ The stream passes the data to be written to the <tt>Transformer</tt> interface t
 allows to make transformations on the data before being written.
 
 ```Ada
-   Encode : Util.Streams.Buffered.Encoders.Encoding_Stream;
+ Encode : Util.Streams.Buffered.Encoders.Encoding_Stream;
 ```
 
 The encoding stream manages a buffer that is used to hold the encoded data before it is
@@ -170,7 +170,7 @@ written to the target stream.  The <tt>Initialize</tt> procedure must be called 
 the target stream, the size of the buffer and the encoding format to be used.
 
 ```Ada
-   Encode.Initialize (Output => File'Access, Size => 4096, Format => "base64");
+ Encode.Initialize (Output => File'Access, Size => 4096, Format => "base64");
 ```
 
 

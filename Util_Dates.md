@@ -20,9 +20,9 @@ The `Date_Record` type represents a date in a split format allowing
 to access easily the day, month, hour and other information.
 
 ```Ada
-  Now        : Ada.Calendar.Time := Ada.Calendar.Clock;
-  Week_Start : Ada.Calendar.Time := Get_Week_Start (Now);
-  Week_End   : Ada.Calendar.Time := Get_Week_End (Now);
+Now        : Ada.Calendar.Time := Ada.Calendar.Clock;
+Week_Start : Ada.Calendar.Time := Get_Week_Start (Now);
+Week_End   : Ada.Calendar.Time := Get_Week_End (Now);
 ```
 
 ## RFC7231 Dates
@@ -31,9 +31,9 @@ The `Util.Dates.RFC7231` package provides an `Image` function to convert a date 
 that target format and a `Value` function to parse such format string and return the date.
 
 ```Ada
-    Now  : constant Ada.Calendar.Time := Ada.Calendar.Clock;
-    S    : constant String := Util.Dates.[RFC7231](https://tools.ietf.org/html/rfc7231).Image (Now);
-    Date : Ada.Calendar.time := Util.Dates.[RFC7231](https://tools.ietf.org/html/rfc7231).Value (S);
+  Now  : constant Ada.Calendar.Time := Ada.Calendar.Clock;
+  S    : constant String := Util.Dates.RFC7231.Image (Now);
+  Date : Ada.Calendar.time := Util.Dates.RFC7231.Value (S);
 ```
 
 A `Constraint_Error` exception is raised when the date string is not in the correct format.
@@ -44,9 +44,9 @@ The `Util.Dates.ISO8601` package provides an `Image` function to convert a date 
 target format and a `Value` function to parse such format string and return the date.
 
 ```Ada
-    Now  : constant Ada.Calendar.Time := Ada.Calendar.Clock;
-    S    : constant String := Util.Dates.ISO8601.Image (Now);
-    Date : Ada.Calendar.time := Util.Dates.ISO8601.Value (S);
+  Now  : constant Ada.Calendar.Time := Ada.Calendar.Clock;
+  S    : constant String := Util.Dates.ISO8601.Image (Now);
+  Date : Ada.Calendar.time := Util.Dates.ISO8601.Value (S);
 ```
 
 A `Constraint_Error` exception is raised when the date string is not in the correct format.
@@ -128,10 +128,10 @@ To format and use the localize date, it is first necessary to get a bundle
 for the `dates` so that date elements are translated into the given locale.
 
 ```Ada
-   Factory     : Util.Properties.Bundles.Loader;
-   Bundle      : Util.Properties.Bundles.Manager;
-   ...
-      Load_Bundle (Factory, "dates", "fr", Bundle);
+ Factory     : Util.Properties.Bundles.Loader;
+ Bundle      : Util.Properties.Bundles.Manager;
+ ...
+    Load_Bundle (Factory, "dates", "fr", Bundle);
 ```
 
 The date is formatted according to the pattern string described above.
@@ -139,9 +139,9 @@ The bundle is used by the formatter to use the day and month names in the
 expected locale.
 
 ```Ada
-   Date : String := Util.Dates.Formats.Format (Pattern => Pattern,
-                                               Date    => Ada.Calendar.Clock,
-                                               Bundle  => Bundle);
+ Date : String := Util.Dates.Formats.Format (Pattern => Pattern,
+                                             Date    => Ada.Calendar.Clock,
+                                             Bundle  => Bundle);
 ```
 
 

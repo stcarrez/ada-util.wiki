@@ -14,11 +14,11 @@ Thanks to the Windows INI file format, list of properties can be grouped togethe
 in sections by using the `[section-name]` notation.
 
 ```Ada
-  test.count=20
-  test.repeat=5
-  [[|FileTest]]]
-  test.count=5
-  test.repeat=2
+test.count=20
+test.repeat=5
+[FileTest]
+test.count=5
+test.repeat=2
 ```
 
 ## Using property files
@@ -34,14 +34,14 @@ The property `test.repeat` is then modified to have the value `"23"` and the pro
 then saved in the file.
 
 ```Ada
-  with Util.Properties;
-  ...
-     Props : Util.Properties.Manager;
-     ...
-        Props.Load_Properties (Path => "test.properties");
-        Ada.Text_IO.Put_Line ("Count: " & Props.Get ("test.count");
-        Props.Set ("test.repeat", "23");
-        Props.Save_Properties (Path => "test.properties");
+with Util.Properties;
+...
+   Props : Util.Properties.Manager;
+   ...
+      Props.Load_Properties (Path => "test.properties");
+      Ada.Text_IO.Put_Line ("Count: " & Props.Get ("test.count");
+      Props.Set ("test.repeat", "23");
+      Props.Save_Properties (Path => "test.properties");
 ```
 
 To be able to access a section from the property manager, it is necessary to retrieve it
@@ -49,10 +49,10 @@ by using the `Get` function and giving the section name.  For example, to retrie
 `test.count` property of the `FileTest` section, the following code is used:
 
 ```Ada
-     FileTest : Util.Properties.Manager := Props.Get ("FileTest");
-     ...
-        Ada.Text_IO.Put_Line ("[[|FileTest]]] Count: "
-                              & FileTest.Get ("test.count");
+   FileTest : Util.Properties.Manager := Props.Get ("FileTest");
+   ...
+      Ada.Text_IO.Put_Line ("[FileTest] Count: "
+                            & FileTest.Get ("test.count");
 ```
 
 When getting or removing a property, the `NO_PROPERTY` exception is raised if the property
@@ -60,9 +60,9 @@ name was not found in the map.  To avoid that exception, it is possible to check
 the name is known by using the `Exists` function.
 
 ```Ada
-     if Props.Exists ("test.old_count") then
-        ... --  Property exist
-     end if;
+   if Props.Exists ("test.old_count") then
+      ... --  Property exist
+   end if;
 ```
 
 ## Reading JSON property files
@@ -72,31 +72,31 @@ into a set of name/value pairs.  The JSON structure is reflected in the name.
 Example:
 
 ```Ada
-  { "id": "1",                                 id         -> 1
-    "info": { "name": "search",                info.name  -> search
-              "count", "12",                   info.count -> 12
-              "data": { "value": "empty" }},   info.data.value  -> empty
-    "count": 1                                 info.count -> 1
-  }
+{ "id": "1",                                 id         -> 1
+  "info": { "name": "search",                info.name  -> search
+            "count", "12",                   info.count -> 12
+            "data": { "value": "empty" }},   info.data.value  -> empty
+  "count": 1                                 info.count -> 1
+}
 ```
 
 To get the value of a JSON property, the user can use the flatten name.  For example:
 
 ```Ada
-   Value : constant String := Props.Get ("info.data.value");
+ Value : constant String := Props.Get ("info.data.value");
 ```
 
 The default separator to construct a flatten name is the dot (`.`) but this can be
 changed easily when loading the JSON file by specifying the desired separator:
 
 ```Ada
-   Util.Properties.JSON.Read_JSON (Props, "config.json", "|");
+ Util.Properties.JSON.Read_JSON (Props, "config.json", "|");
 ```
 
 Then, the property will be fetch by using:
 
 ```Ada
-   Value : constant String := Props.Get ("info|data|value");
+ Value : constant String := Props.Get ("info|data|value");
 ```
 
 ## Property bundles
@@ -113,10 +113,10 @@ be the bundle name.  For example, the bundle `dates` is associated with the foll
 property files:
 
 ```Ada
-  dates.properties           Default values (English locale)
-  dates_fr.properties        French locale
-  dates_de.properties        German locale
-  dates_es.properties        Spain locale
+dates.properties           Default values (English locale)
+dates_fr.properties        French locale
+dates_de.properties        German locale
+dates_es.properties        Spain locale
 ```
 
 Because a bundle can be associated with one or several property files, a specific loader is
@@ -124,15 +124,15 @@ used.  The loader instance must be declared and configured to indicate one or se
 directories that contain property files.
 
 ```Ada
-  with Util.Properties.Bundles;
-  ...
-     Loader : Util.Properties.Bundles.Loader;
-     Bundle : Util.Properties.Bundles.Manager;
-     ...
-     Util.Properties.Bundles.Initialize (Loader,
-                                         "bundles;/usr/share/bundles");
-     Util.Properties.Bundles.Load_Bundle (Loader, "dates", "fr", Bundle);
-     Ada.Text_IO.Put_Line (Bundle.Get ("util.month1.long");
+with Util.Properties.Bundles;
+...
+   Loader : Util.Properties.Bundles.Loader;
+   Bundle : Util.Properties.Bundles.Manager;
+   ...
+   Util.Properties.Bundles.Initialize (Loader,
+                                       "bundles;/usr/share/bundles");
+   Util.Properties.Bundles.Load_Bundle (Loader, "dates", "fr", Bundle);
+   Ada.Text_IO.Put_Line (Bundle.Get ("util.month1.long");
 ```
 
 In this example, the `util.month1.long` key is first searched in the `dates_fr` French locale

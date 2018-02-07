@@ -13,32 +13,32 @@ The interface was designed to reduce memory copies as much as possible.
 ## Example
 First, instantiate the package for the element type (eg, String):
 
-```
+```Ada
 package String_Builder is new Util.Texts.Builders (Character, String);
 ```
 
 Declare the string builder instance with its initial capacity:
 
-```
+```Ada
 Builder : String_Builder.Builder (256);
 ```
 
 And append to it:
 
-```
+```Ada
 String_Builder.Append (Builder, "Hello");
 ```
 
 To get the content collected in the builder instance, write a procedure that recieves
 the chunk data as parameter:
 
-```
+```Ada
 procedure Collect (Item : in String) is ...
 ```
 
 And use the <tt>Iterate</tt> operation:
 
-```
+```Ada
 String_Builder.Iterate (Builder, Collect'Access);
 ```
 

@@ -38,8 +38,8 @@ An `Object` can hold one of the following values:
 Several operations are provided to convert a value into an `Object`.
 
 ```Ada
-  Value : Util.Beans.Objects.Object := Util.Beans.Objects.To_Object ("something");
-  Value := Value + To_Object ("12");
+Value : Util.Beans.Objects.Object := Util.Beans.Objects.To_Object ("something");
+Value := Value + To_Object ("12");
 ```
 
 ## Datasets

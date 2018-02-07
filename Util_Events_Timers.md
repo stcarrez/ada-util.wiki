@@ -11,7 +11,7 @@ you can control your own task priority by having your own task that uses the tim
 
 The timer list is created by an instance of <tt>Timer_List</tt>:
 
-```
+```Ada
 Manager : Util.Events.Timers.Timer_List;
 ```
 
@@ -22,7 +22,7 @@ setup by a task but the timer handler is executed by another task.
 A timer handler is defined by implementing the <tt>Timer</tt> interface with the
 <tt>Time_Handler</tt> procedure.  A typical timer handler could be declared as follows:
 
-```
+```Ada
 type Timeout is new Timer with null record;
 overriding procedure Time_Handler (T : in out Timeout);
 My_Timeout : aliased Timeout;
@@ -32,7 +32,7 @@ My_Timeout : aliased Timeout;
 The timer instance is represented by the <tt>Timer_Ref</tt> type that describes the handler
 to be called as well as the deadline time.  The timer instance is initialized as follows:
 
-```
+```Ada
 T : Util.Events.Timers.Timer_Ref;
 Manager.Set_Timer (T, My_Timeout'Access, Ada.Real_Time.Seconds (1));
 ```
@@ -43,7 +43,7 @@ be called regularly by some application's main loop.  The <tt>Process</tt> proce
 executes the timer handler that have ellapsed and it returns the deadline to wait for the
 next timer to execute.
 
-```
+```Ada
 Deadline : Ada.Real_Time.Time;
 loop
    ...

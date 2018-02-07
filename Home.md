@@ -3,9 +3,9 @@
 Ada Util is a collection of utility packages for Ada 2005.  Several packages are inspired from Java packages and libraries (Java properties, log4j, listeners, streams, ...).  It was ported on several
 systems (Ubuntu, Debian, Fedora, NetBSD, FreeBSD, Windows) and different architectures (i386, x86_64, ARM, Mips32).
 
-| About Ada Util | Installation | Features
-|----------------|--------------|---------
-|[[About Ada Util|about]]|[[Installation]]|[[Features]]
+| Installation | Features
+|--------------|---------
+[[Installation]]|[[Features]]
 
 Ada Util is used by:
   * [Ada EL](https://github.com/stcarrez/ada-el/wiki)
